@@ -1,11 +1,12 @@
-(use-modules (guix build-system guile)
-             (guix gexp)
-             (guix git-download)
-             (guix hash)
-             ((guix licenses) #:prefix license:)
-             (guix packages)
-             (gnu packages guile)
-             (srfi srfi-13))
+(use-modules ((guix build-system guile) #:select (guile-build-system))
+             ((guix gexp) #:select (local-file))
+             ((guix git-download) #:select (git-fetch git-file-name git-reference
+                                                  git-version))
+             ((guix hash) #:select (vcs-file?))
+             ((guix licenses) #:select (expat asl2.0))
+             ((guix packages) #:select (base32 define-public origin package))
+             ((gnu packages guile) #:select (guile-3.0))
+             ((srfi srfi-13) #:select (string-suffix?)))
 
 (define-public guile-faster-minikanren
   (let ((commit "a25c70209800ab781983ace5c6840784bb32b4da")
@@ -37,7 +38,7 @@
       (description "This package provides faster-minikanren as the Guile module
                    (faster-minikanren mk-guile).  It supports unification, disequality, symbolo,
                    numbero, stringo, and absento constraints.")
-      (license license:expat))))
+      (license expat))))
 
 (define (project-file? file stat)
   (and (not (vcs-file? file stat))
@@ -60,6 +61,6 @@
     (synopsis "Sorcery: Contested Realm rules engine in Guile Scheme")
     (description "A relational rules engine for Sorcery: Contested Realm, implemented in Guile
                  Scheme with faster-minikanren.")
-    (license license:asl2.0)))
+    (license asl2.0)))
 
 sorcery-kanren
