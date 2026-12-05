@@ -1,2 +1,3 @@
-# sorcery80
-Sorcery for TIC-80
+# sorcery-kanren
+
+Sorcery Rules Engine using *kanren
