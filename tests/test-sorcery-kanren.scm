@@ -24,6 +24,12 @@
 (test-group "natural->peano works for non-zero"
   (test-equal '(s (s (s z))) (natural->peano 3)))
 
+(test-group "peano->natural works for zero"
+  (test-equal 0 (peano->natural 'z)))
+
+(test-group "peano->natural works for non-zero"
+  (test-equal 2 (peano->natural '(s (s z)))))
+
 (test-group "the library module loads"
   (test-assert (resolve-module '(sorcery-kanren) #:ensure #f)))
 
