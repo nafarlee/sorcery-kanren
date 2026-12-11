@@ -1,4 +1,10 @@
-(define-module (sorcery-kanren))
+(define-module (sorcery-kanren)
+ #:export (natural->peano))
+
+(define (natural->peano n)
+  (if (zero? n)
+    'z
+    `(s ,(natural->peano (- n 1)))))
 
 (define (make-initial-state)
   `((meta . ((turn . 1)
