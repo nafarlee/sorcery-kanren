@@ -3,6 +3,19 @@
 
 (set! test-log-to-file #f)
 
+(test-runner-factory
+  (lambda ()
+    (let ((runner (test-runner-null)))
+      (test-runner-on-test-end!
+       runner
+       (lambda (r)
+         (case (test-result-kind r)
+           ((fail)
+            (format #t "FAIL: ~s~%" (test-runner-group-path r))
+            (format #t "  expected: ~a~%" (test-result-ref r 'expected-value))
+            (format #t "    actual: ~a~%" (test-result-ref r 'actual-value))))))
+      runner)))
+
 (test-begin "sorcery-kanren")
 
 (test-group "natural->peano works for zero"
