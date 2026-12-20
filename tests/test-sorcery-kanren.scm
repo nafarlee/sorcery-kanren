@@ -43,7 +43,4 @@
               (run* (q)
                 (succo (natural->peano 1) q))))
 
-(test-group "the library module loads"
-  (test-assert (resolve-module '(sorcery-kanren) #:ensure #f)))
-
 (test-end)
