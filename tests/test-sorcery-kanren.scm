@@ -1,4 +1,5 @@
 (use-modules (srfi srfi-64)
+             (faster-minikanren mk-guile)
              (sorcery-kanren))
 
 (set! test-log-to-file #f)
@@ -33,6 +34,14 @@
 (test-group "peano->natural"
   (test-equal 0 (peano->natural 'z))
   (test-equal 2 (peano->natural '(s (s z)))))
+
+(test-group "succo"
+  (test-equal '(z)
+              (run* (q)
+                (succo q (natural->peano 1))))
+  (test-equal (list (natural->peano 2))
+              (run* (q)
+                (succo (natural->peano 1) q))))
 
 (test-group "the library module loads"
   (test-assert (resolve-module '(sorcery-kanren) #:ensure #f)))
