@@ -1,7 +1,10 @@
 (define-library (sorcery-kanren)
   (import (scheme base))
-  (export natural->peano peano->natural)
+  (export natural->peano peano->natural succ)
   (begin
+    (define (succ n)
+      `(s ,n))
+
     (define (natural->peano n)
       (if (zero? n)
         'z

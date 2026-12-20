@@ -18,6 +18,12 @@
 
 (test-begin "sorcery-kanren")
 
+(test-group "succ works for zero"
+  (test-equal '(s z) (succ 'z)))
+
+(test-group "succ works for non-zero"
+  (test-equal '(s (s z)) (succ (succ 'z))))
+
 (test-group "natural->peano works for zero"
   (test-equal 'z (natural->peano 0)))
 
