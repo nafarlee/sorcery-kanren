@@ -1,24 +1,24 @@
-(define-module (sorcery-kanren)
- #:export (natural->peano
-           peano->natural))
+(define-library (sorcery-kanren)
+  (import (scheme base))
+  (export natural->peano peano->natural)
+  (begin
+    (define (natural->peano n)
+      (if (zero? n)
+        'z
+        `(s ,(natural->peano (- n 1)))))
 
-(define (natural->peano n)
-  (if (zero? n)
-    'z
-    `(s ,(natural->peano (- n 1)))))
+    (define (peano->natural p)
+      (cond
+        [(eq? 'z p) 0]
+        [else (+ 1 (peano->natural (cadr p)))]))
 
-(define (peano->natural p)
-  (cond
-    [(eq? 'z p) 0]
-    [else (+ 1 (peano->natural (cadr p)))]))
-
-(define (make-initial-state)
-  `((meta . ((turn . 1)
-             (active-player . player-1)
-             (phase . start)))
-    (realm . ((width . 5)
-              (height . 4)))
-    (sites . ())
-    (entities . ())
-    (players . ())
-    (storyline ())))
+    (define (make-initial-state)
+      `((meta . ((turn . 1)
+                 (active-player . player-1)
+                 (phase . start)))
+        (realm . ((width . 5)
+                  (height . 4)))
+        (sites . ())
+        (entities . ())
+        (players . ())
+        (storyline ())))))
