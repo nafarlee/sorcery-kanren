@@ -24,6 +24,12 @@
 (test-group "succ works for non-zero"
   (test-equal '(s (s z)) (succ (succ 'z))))
 
+(test-group "pred doesn't work for zero"
+  (test-error (pred 'z)))
+
+(test-group "pred works for non-zero"
+  (test-equal 'z (pred '(s z))))
+
 (test-group "natural->peano works for zero"
   (test-equal 'z (natural->peano 0)))
 

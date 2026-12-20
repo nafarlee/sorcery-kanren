@@ -1,9 +1,14 @@
 (define-library (sorcery-kanren)
   (import (scheme base))
-  (export natural->peano peano->natural succ)
+  (export natural->peano peano->natural pred succ)
   (begin
     (define (succ n)
       `(s ,n))
+
+    (define (pred n)
+      (if (eq? 'z n)
+        (error "pred on 'z is undefined")
+        (cadr n)))
 
     (define (natural->peano n)
       (if (zero? n)
