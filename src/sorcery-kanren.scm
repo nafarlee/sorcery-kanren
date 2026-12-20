@@ -13,12 +13,12 @@
     (define (natural->peano n)
       (if (zero? n)
         'z
-        `(s ,(natural->peano (- n 1)))))
+        (succ (natural->peano (- n 1)))))
 
     (define (peano->natural p)
       (cond
         [(eq? 'z p) 0]
-        [else (+ 1 (peano->natural (cadr p)))]))
+        [else (+ 1 (peano->natural (pred p)))]))
 
     (define (make-initial-state)
       `((meta . ((turn . 1)
