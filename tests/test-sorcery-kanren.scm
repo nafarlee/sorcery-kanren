@@ -75,4 +75,12 @@
               (run* (q)
                 (<o one two))))
 
+(test-group "<=o"
+  (test-equal '()
+              (run* (q)
+                (<=o one pzero)))
+  (test-equal '(_.0)
+              (run* (q)
+                (<=o one one))))
+
 (test-end)
