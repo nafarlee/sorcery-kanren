@@ -3,6 +3,10 @@
               run*)
         (sorcery-kanren))
 
+(define one '(s z))
+(define two '(s (s z)))
+(define three '(s (s (s z))))
+
 (set! test-log-to-file #f)
 
 (test-runner-factory
@@ -21,20 +25,20 @@
 (test-begin "sorcery-kanren")
 
 (test-group "succ"
-  (test-equal '(s z) (succ 'z))
-  (test-equal '(s (s z)) (succ (succ 'z))))
+  (test-equal one (succ 'z))
+  (test-equal two (succ (succ 'z))))
 
 (test-group "pred"
   (test-error (pred 'z))
-  (test-equal 'z (pred '(s z))))
+  (test-equal 'z (pred one)))
 
 (test-group "natural->peano"
   (test-equal 'z (natural->peano 0))
-  (test-equal '(s (s (s z))) (natural->peano 3)))
+  (test-equal three (natural->peano 3)))
 
 (test-group "peano->natural"
   (test-equal 0 (peano->natural 'z))
-  (test-equal 2 (peano->natural '(s (s z)))))
+  (test-equal 2 (peano->natural two)))
 
 (test-group "zeroo"
   (test-equal '()
@@ -47,28 +51,28 @@
 (test-group "succo"
   (test-equal '(z)
               (run* (q)
-                (succo q (natural->peano 1))))
-  (test-equal (list (natural->peano 2))
+                (succo q one)))
+  (test-equal (list two)
               (run* (q)
-                (succo (natural->peano 1) q))))
+                (succo one q))))
 
 (test-group "pluso"
-  (test-equal (list (natural->peano 3))
+  (test-equal (list three)
               (run* (q)
-                (pluso (natural->peano 1) (natural->peano 2) q)))
-  (test-equal (list (natural->peano 2))
+                (pluso one two q)))
+  (test-equal (list two)
               (run* (q)
-                (pluso (natural->peano 1) q (natural->peano 3))))
-  (test-equal (list (natural->peano 1))
+                (pluso one q three)))
+  (test-equal (list one)
               (run* (q)
-                (pluso q (natural->peano 2) (natural->peano 3)))))
+                (pluso q two three))))
 
 (test-group "<o"
   (test-equal '()
               (run* (q)
-                (<o (natural->peano 1) (natural->peano 1))))
+                (<o one one)))
   (test-equal '(_.0)
               (run* (q)
-                (<o (natural->peano 1) (natural->peano 2)))))
+                (<o one two))))
 
 (test-end)
