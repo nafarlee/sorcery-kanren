@@ -51,4 +51,15 @@
               (run* (q)
                 (succo (natural->peano 1) q))))
 
+(test-group "pluso"
+  (test-equal (list (natural->peano 3))
+              (run* (q)
+                (pluso (natural->peano 1) (natural->peano 2) q)))
+  (test-equal (list (natural->peano 2))
+              (run* (q)
+                (pluso (natural->peano 1) q (natural->peano 3))))
+  (test-equal (list (natural->peano 1))
+              (run* (q)
+                (pluso q (natural->peano 2) (natural->peano 3)))))
+
 (test-end)

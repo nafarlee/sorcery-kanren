@@ -1,7 +1,13 @@
 (define-library (sorcery-kanren)
   (import (scheme base)
           (faster-minikanren mk-guile))
-  (export natural->peano peano->natural pred succ succo zeroo)
+  (export natural->peano
+          peano->natural
+          pred
+          pluso
+          succ
+          succo
+          zeroo)
   (begin
     (define pzero 'z)
 
@@ -28,6 +34,14 @@
 
     (defrel (succo s sn)
       (== sn `(s ,s)))
+
+    (defrel (pluso x y sum)
+      (conde
+        [(zeroo x) (== y sum)]
+        [(fresh (x-1 sum-1)
+           (succo x-1 x)
+           (succo sum-1 sum)
+           (pluso x-1 y sum-1))]))
 
     (define (make-initial-state)
       `((meta . ((turn . 1)
