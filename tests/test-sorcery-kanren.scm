@@ -1,6 +1,7 @@
-(use-modules (srfi srfi-64)
-             (faster-minikanren mk-guile)
-             (sorcery-kanren))
+(import (srfi srfi-64)
+        (only (faster-minikanren mk-guile)
+              run*)
+        (sorcery-kanren))
 
 (set! test-log-to-file #f)
 
