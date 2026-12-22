@@ -25,19 +25,19 @@
 (test-begin "sorcery-kanren")
 
 (test-group "succ"
-  (test-equal one (succ 'z))
-  (test-equal two (succ (succ 'z))))
+  (test-equal one (succ pzero))
+  (test-equal two (succ (succ pzero))))
 
 (test-group "pred"
-  (test-error (pred 'z))
-  (test-equal 'z (pred one)))
+  (test-error (pred pzero))
+  (test-equal pzero (pred one)))
 
 (test-group "natural->peano"
-  (test-equal 'z (natural->peano 0))
+  (test-equal pzero (natural->peano 0))
   (test-equal three (natural->peano 3)))
 
 (test-group "peano->natural"
-  (test-equal 0 (peano->natural 'z))
+  (test-equal 0 (peano->natural pzero))
   (test-equal 2 (peano->natural two)))
 
 (test-group "zeroo"
@@ -46,7 +46,7 @@
                 (zeroo 'junk)))
   (test-equal '(_.0)
               (run* (q)
-                (zeroo 'z))))
+                (zeroo pzero))))
 
 (test-group "succo"
   (test-equal '(z)

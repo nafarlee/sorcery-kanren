@@ -10,6 +10,7 @@
           peano->natural
           pred
           pluso
+          pzero
           succ
           succo
           zeroo)
