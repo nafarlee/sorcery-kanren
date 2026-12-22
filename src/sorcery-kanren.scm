@@ -3,22 +3,24 @@
           (faster-minikanren mk-guile))
   (export natural->peano peano->natural pred succ succo)
   (begin
+    (define pzero 'z)
+
     (define (succ n)
       `(s ,n))
 
     (define (pred n)
-      (if (eq? 'z n)
-        (error "pred on 'z is undefined")
+      (if (eq? pzero n)
+        (error "pred on zero is undefined")
         (cadr n)))
 
     (define (natural->peano n)
       (if (zero? n)
-        'z
+        pzero
         (succ (natural->peano (- n 1)))))
 
     (define (peano->natural p)
       (cond
-        [(eq? 'z p) 0]
+        [(eq? pzero p) 0]
         [else (+ 1 (peano->natural (pred p)))]))
 
     (defrel (succo s sn)
