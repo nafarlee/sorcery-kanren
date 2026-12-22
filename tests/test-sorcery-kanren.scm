@@ -35,6 +35,14 @@
   (test-equal 0 (peano->natural 'z))
   (test-equal 2 (peano->natural '(s (s z)))))
 
+(test-group "zeroo"
+  (test-equal '()
+              (run* (q)
+                (zeroo 'junk)))
+  (test-equal '(_.0)
+              (run* (q)
+                (zeroo 'z))))
+
 (test-group "succo"
   (test-equal '(z)
               (run* (q)
