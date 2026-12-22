@@ -1,6 +1,10 @@
 (define-library (sorcery-kanren)
   (import (scheme base)
-          (faster-minikanren mk-guile))
+          (only (faster-minikanren mk-guile)
+                defrel
+                ==
+                fresh
+                conde))
   (export natural->peano
           peano->natural
           pred
