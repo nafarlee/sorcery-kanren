@@ -63,4 +63,12 @@
               (run* (q)
                 (pluso q (natural->peano 2) (natural->peano 3)))))
 
+(test-group "<o"
+  (test-equal '()
+              (run* (q)
+                (<o (natural->peano 1) (natural->peano 1))))
+  (test-equal '(_.0)
+              (run* (q)
+                (<o (natural->peano 1) (natural->peano 2)))))
+
 (test-end)

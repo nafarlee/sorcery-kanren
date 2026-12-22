@@ -5,7 +5,8 @@
                 ==
                 fresh
                 conde))
-  (export natural->peano
+  (export <o
+          natural->peano
           peano->natural
           pred
           pluso
@@ -46,6 +47,11 @@
            (succo x-1 x)
            (succo sum-1 sum)
            (pluso x-1 y sum-1))]))
+
+    (defrel (<o x y)
+      (fresh (k sk)
+        (succo k sk)
+        (pluso x sk y)))
 
     (define (make-initial-state)
       `((meta . ((turn . 1)
