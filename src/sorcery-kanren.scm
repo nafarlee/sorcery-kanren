@@ -76,12 +76,11 @@
           [(lookupo rest k v)])))
 
     (define (make-initial-state)
-      `((meta . ((turn . 1)
-                 (active-player . player-1)
-                 (phase . start)))
-        (realm . ((width . 5)
-                  (height . 4)))
-        (sites . ())
-        (entities . ())
-        (players . ())
-        (storyline . ())))))
+      (alist 'sites '()
+             'entities '()
+             'players '()
+             'storyline '()
+             'meta (alist 'turn 1
+                          'active-player 'player-1
+                          'phase 'start)
+             'realm (alist 'width 5 'height 4)))))
