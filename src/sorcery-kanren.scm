@@ -7,6 +7,7 @@
                 conde))
   (export <o
           <=o
+          alist
           lookupo
           natural->peano
           peano->natural
@@ -17,6 +18,12 @@
           succo
           zeroo)
   (begin
+    (define-syntax alist
+      (syntax-rules ()
+        [(_) '()]
+        [(_ k v rest ...)
+         (cons (cons k v) (alist rest ...))]))
+
     (define pzero 'z)
 
     (define (succ n)
