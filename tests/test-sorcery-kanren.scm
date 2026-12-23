@@ -95,5 +95,17 @@
     (test-equal '(((a . 1) . _.0))
                 (run 1 (q)
                   (lookupo q 'a 1)))))
+
+(test-group "squareo"
+  (let ([state (alist 'realm (alist 'width three 'height two))])
+    (test-equal (alist
+                 pzero pzero
+                 pzero one
+                 one   pzero
+                 one   one
+                 two   pzero
+                 two   one)
+                (run* (q)
+                  (squareo state q)))))
                    
 (test-end)

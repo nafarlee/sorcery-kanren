@@ -14,6 +14,7 @@
           pred
           pluso
           pzero
+          squareo
           succ
           succo
           zeroo)
@@ -74,6 +75,15 @@
         (conde
           [(== ck k) (== cv v)]
           [(lookupo rest k v)])))
+
+    (defrel (squareo state pos)
+      (fresh (realm w h x y)
+        (lookupo state 'realm realm)
+        (lookupo realm 'width w)
+        (lookupo realm 'height h)
+        (<o x w)
+        (<o y h)
+        (== pos (cons x y))))
 
     (define (make-initial-state)
       (alist 'sites '()
