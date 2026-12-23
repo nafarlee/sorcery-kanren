@@ -1,5 +1,6 @@
 (import (srfi srfi-64)
         (only (faster-minikanren mk-guile)
+              run
               run*)
         (sorcery-kanren))
 
@@ -83,4 +84,16 @@
               (run* (q)
                 (<=o one one))))
 
+(test-group "lookupo"
+  (let ([al `((a . 1) (b . 2))])
+    (test-equal (list 'a)
+                (run* (q)
+                  (lookupo al q 1)))
+    (test-equal (list 2)
+                (run* (q)
+                  (lookupo al 'b q)))
+    (test-equal '(((a . 1) . _.0))
+                (run 1 (q)
+                  (lookupo q 'a 1)))))
+                   
 (test-end)

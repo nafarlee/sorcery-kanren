@@ -7,6 +7,7 @@
                 conde))
   (export <o
           <=o
+          lookupo
           natural->peano
           peano->natural
           pred
@@ -59,6 +60,13 @@
       (conde
         [(== x y)]
         [(<o x y)]))
+
+    (defrel (lookupo al k v)
+      (fresh (ck cv rest)
+        (== al (cons (cons ck cv) rest))
+        (conde
+          [(== ck k) (== cv v)]
+          [(lookupo rest k v)])))
 
     (define (make-initial-state)
       `((meta . ((turn . 1)
