@@ -83,7 +83,10 @@
         (lookupo realm 'height h)
         (<o x w)
         (<o y h)
-        (== pos (cons x y))))
+        (== pos (make-square x y))))
+
+    (define (make-square x y)
+      (cons x y))
 
     (define (make-initial-state)
       (alist 'sites '()
