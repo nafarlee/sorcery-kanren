@@ -9,6 +9,7 @@
           <=o
           alist
           lookupo
+          make-square
           natural->peano
           peano->natural
           pred
@@ -76,17 +77,17 @@
           [(== ck k) (== cv v)]
           [(lookupo rest k v)])))
 
-    (defrel (squareo state pos)
+    (defrel (squareo state sq)
       (fresh (realm w h x y)
         (lookupo state 'realm realm)
         (lookupo realm 'width w)
         (lookupo realm 'height h)
         (<o x w)
         (<o y h)
-        (== pos (make-square x y))))
+        (== sq (make-square x y))))
 
     (define (make-square x y)
-      (cons x y))
+      `(square ,x ,y))
 
     (define (make-initial-state)
       (alist 'sites '()

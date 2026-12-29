@@ -98,13 +98,13 @@
 
 (test-group "squareo"
   (let ([state (alist 'realm (alist 'width three 'height two))])
-    (test-equal (alist
-                 pzero pzero
-                 pzero one
-                 one   pzero
-                 one   one
-                 two   pzero
-                 two   one)
+    (test-equal (list
+                 (make-square pzero pzero)
+                 (make-square pzero one)
+                 (make-square one pzero)
+                 (make-square one one)
+                 (make-square two pzero)
+                 (make-square two one))
                 (run* (q)
                   (squareo state q)))))
                    
